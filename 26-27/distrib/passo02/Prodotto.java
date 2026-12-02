@@ -4,6 +4,12 @@ public class Prodotto {
     private final int prezzoCent;
 
     public Prodotto(String codice, String nome, int prezzoCent) {
+        if (codice == null || codice.isBlank()) {
+            throw new IllegalArgumentException("Il codice prodotto non può essere vuoto.");
+        }
+        if (prezzoCent < 0) {
+            throw new IllegalArgumentException("Il prezzo non può essere negativo.");
+        }
         this.codice = codice;
         this.nome = nome;
         this.prezzoCent = prezzoCent;
